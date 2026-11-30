@@ -13,6 +13,16 @@
 
 ---
 
+## 💡 What I Built and What I Understood
+
+- **Relational Backend Architecture (Node.js + Express + SQLite WAL):** Designed normalized tables (`users`, `anime`, `genres`, `anime_genres`, `episodes`, `watchlist`, `watch_history`, `comments`) with foreign keys and SQLite Write-Ahead Logging (WAL) so concurrent reads and progress sync writes stay sub-millisecond.
+- **Stateless Auth & Security (`bcryptjs` + JWT):** Built signup/login endpoints with input validation, salted bcrypt password hashes (never plain text), and JWT tokens sent via Bearer headers and HTTP-only cookies inspected by `middleware/auth.js`.
+- **Full-Stack CRUD & Multi-Facet Search:** Connected SQL filtering (`search`, `genre`, `type`, `status`, `sort`, `dub`, pagination) and optimistic Watchlist/Catalogue CRUD modals cleanly to a lightweight vanilla-JS hash router without heavy framework overhead.
+- **Multi-CDN Stream Resolver & Async Watch Sync:** Built `/api/stream/resolve/:episodeId` to map `mal_id`/`tmdb_id` dynamically across streaming mirrors, `/api/stream/sync` for 10-second background playback heartbeats with auto-resume (`>90%` episode completion updates watchlist progress), and HTTP `206` byte-range support in `/api/stream/range-demo`.
+- **Automated Integration Testing & Cloud Packaging:** Wrote 16 end-to-end API tests (`tests/run_tests.py` & `tests/api.test.js`) covering validation (`400`/`401`/`404`/`409`) and happy paths, containerized with Docker (`Dockerfile`), and configured cloud deployment via `render.yaml`.
+
+---
+
 ## 📌 Progress Highlights
 
 ### Day 1: Project Planning & Feature Specification
