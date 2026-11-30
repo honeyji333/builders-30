@@ -2070,8 +2070,10 @@ document.addEventListener('DOMContentLoaded', () => {
       let animePool = state.catalog.anime;
       if (!animePool || animePool.length === 0) {
         const res = await apiCall('/api/anime?limit=30&sort=rating');
-        if (res.ok && res.data.data) {
-          animePool = res.data.data;
+        const extracted = res?.data?.data?.anime || res?.data?.data || [];
+        if (res.ok && Array.isArray(extracted)) {
+          animePool = extracted.filter(a => a.cover_image && !a.cover_image.includes('tmdb.org'));
+          if (animePool.length === 0) animePool = extracted;
           state.catalog.anime = animePool;
         }
       }
@@ -2084,7 +2086,7 @@ document.addEventListener('DOMContentLoaded', () => {
             title: 'One Piece',
             type: 'TV',
             rating: 8.8,
-            cover_image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400',
+            cover_image: 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg',
             description: 'The journey across the Grand Line for the legendary treasure left behind by the Pirate King.'
           };
 
@@ -2111,7 +2113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (tierBadge) tierBadge.textContent = chosenTier.tier;
       if (blessingText) blessingText.textContent = chosenTier.blessing;
-      if (coverImg) coverImg.src = chosenAnime.cover_image || 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400';
+      if (coverImg) coverImg.src = chosenAnime.cover_image || 'https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg';
       if (animeTitle) animeTitle.textContent = chosenAnime.title || 'Selected Anime';
       if (animeMeta) animeMeta.textContent = `★ ${chosenAnime.rating || '8.5'} • ${chosenAnime.type || 'TV'} • ${chosenAnime.release_year || '2024'}`;
       if (animeDesc) animeDesc.textContent = chosenAnime.description || 'Step through the festival curtain and begin streaming now.';
